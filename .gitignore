@@ -22,6 +22,7 @@ outputs/
 # OS-specific files
 .DS_Store
 Thumbs.db
+*.pdf
 
 # IDEs and editors
 .idea/
