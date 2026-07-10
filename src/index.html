@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MobiArmour - Premium Mobile & Web Security Hub</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="MobiArmour Web Security Hub demo with link scanning, QR analysis, Wi-Fi safety guidance, breach simulation, OSINT footprint checks, OTP safety labs, scam reporting, and cyber learning modules.">
+  <meta name="keywords" content="MobiArmour, cybersecurity, QR scanner, link scanner, data breach monitor, Wi-Fi audit, OTP simulator, app permission check">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- jsQR Code Scanner Library -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <!-- Global Stylesheets -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <span class="brand-name">Mobi<span>Armour</span></span>
+      </div>
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-target="dashboard" id="nav-dashboard">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="menu-item" data-target="scanners" id="nav-scanners">
+          <i class="fa-solid fa-qrcode"></i>
+          <span>Threat Scanner</span>
+        </button>
+        <button class="menu-item" data-target="network" id="nav-network">
+          <i class="fa-solid fa-wifi"></i>
+          <span>Wi-Fi Auditor</span>
+        </button>
+        <button class="menu-item" data-target="identity" id="nav-identity">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Breach Monitor</span>
+        </button>
+        <button class="menu-item" data-target="app-risk" id="nav-app-risk">
+          <i class="fa-solid fa-cubes"></i>
+          <span>App Risk Center</span>
+        </button>
+        <button class="menu-item" data-target="otp-shield" id="nav-otp-shield">
+          <i class="fa-solid fa-key"></i>
+          <span>OTP Shield</span>
+        </button>
+        <button class="menu-item" data-target="scam-reporter" id="nav-scam-reporter">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>Scam Reporter</span>
+        </button>
+        <button class="menu-item" data-target="academy" id="nav-academy">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Cyber Academy</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">
+            <i class="fa-solid fa-user-astronaut"></i>
+          </div>
+          <div class="user-info">
+            <span class="username">Defender Mode</span>
+            <span class="user-role">Secured Endpoint</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="brand">
+        <i class="fa-solid fa-shield-halved brand-icon"></i>
+        <span class="brand-name">Mobi<span>Armour</span></span>
+      </div>
+      <div class="mobile-avatar">
+        <i class="fa-solid fa-user-astronaut"></i>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- 1. DASHBOARD TAB -->
+      <section class="content-tab active" id="tab-dashboard">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">Security Center</h1>
+            <p class="page-subtitle">A browser-based mobile security dashboard inspired by the MobiArmour app feature set.</p>
+          </div>
+          <div class="system-time" id="liveTime">Updating...</div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left: Big Status Ring -->
+          <div class="card security-score-card">
+            <div class="score-container">
+              <svg class="progress-ring" width="220" height="220">
+                <circle class="progress-ring-circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="12" fill="transparent" r="90" cx="110" cy="110" />
+                <circle class="progress-ring-circle" id="scoreRing" stroke="url(#emeraldGradient)" stroke-width="12" fill="transparent" r="90" cx="110" cy="110" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00FF88" />
+                    <stop offset="100%" stop-color="#00E5FF" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="score-text">
+                <span class="score-num" id="securityScoreVal">85</span>
+                <span class="score-label">Secured</span>
+              </div>
+            </div>
+            <div class="security-status-info">
+              <h2 id="statusTitle"><i class="fa-solid fa-circle-check text-emerald"></i> Device Status: Protected</h2>
+              <p id="statusDesc">Demo protection modules are ready. Run diagnostics to review your security posture.</p>
+              <div class="runtime-status" id="runtimeStatus">
+                <span class="badge badge-warning">Static mode</span>
+                <span>Start the Node server for real-time DNS, SSL, registration, and AI analysis.</span>
+              </div>
+              <button class="btn btn-primary btn-glow" id="btnQuickScan"><i class="fa-solid fa-bolt"></i> Run Device Diagnostics</button>
+            </div>
+          </div>
+
+          <!-- Right: Security Quadrants -->
+          <div class="quadrant-container">
+            <div class="card stat-card" data-ref="scanners">
+              <div class="stat-icon bg-emerald-trans"><i class="fa-solid fa-qrcode text-emerald"></i></div>
+              <div class="stat-details">
+                <h3>QR & Link Scans</h3>
+                <p class="stat-value" id="statQRLink">0 Active Threats</p>
+                <span class="stat-meta">Checks domain reputability</span>
+              </div>
+            </div>
+            <div class="card stat-card" data-ref="network">
+              <div class="stat-icon bg-blue-trans"><i class="fa-solid fa-wifi text-blue"></i></div>
+              <div class="stat-details">
+                <h3>Wi-Fi Audit</h3>
+                <p class="stat-value" id="statWiFi">WPA3 Configured</p>
+                <span class="stat-meta">Local channel validation</span>
+              </div>
+            </div>
+            <div class="card stat-card" data-ref="identity">
+              <div class="stat-icon bg-warning-trans"><i class="fa-solid fa-user-shield text-warning"></i></div>
+              <div class="stat-details">
+                <h3>Data Breach Monitor</h3>
+                <p class="stat-value" id="statBreaches">Safe</p>
+                <span class="stat-meta">Demo breach and OSINT checks</span>
+              </div>
+            </div>
+            <div class="card stat-card" data-ref="app-risk">
+              <div class="stat-icon bg-crimson-trans"><i class="fa-solid fa-cubes text-crimson"></i></div>
+              <div class="stat-details">
+                <h3>App Sandbox</h3>
+                <p class="stat-value" id="statAppRisk">No Malicious Apps</p>
+                <span class="stat-meta">Analyzes permissions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Events and Live Feed -->
+        <div class="events-grid">
+          <div class="card feed-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-list-check"></i> Active Terminal Threat Logs</h2>
+              <span class="badge badge-emerald">Live Feed</span>
+            </div>
+            <div class="timeline" id="dashboardLogs">
+              <div class="timeline-item">
+                <div class="timeline-dot dot-emerald"></div>
+                <div class="timeline-content">
+                  <span class="timeline-time">Just Now</span>
+                  <p>Encrypted tunneling system handshake verified successfully.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot dot-blue"></div>
+                <div class="timeline-content">
+                  <span class="timeline-time">5 mins ago</span>
+                  <p>Wi-Fi Auditor scanned local SSID "MobiArmour_HQ". Safety: Excellent.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot dot-warning"></div>
+                <div class="timeline-content">
+                  <span class="timeline-time">1 hour ago</span>
+                  <p>MFA Token registry synchronized with client timestamp.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Tips Carousel -->
+          <div class="card tips-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-lightbulb text-warning"></i> Daily Defense Tips</h2>
+            </div>
+            <div class="tips-body">
+              <div class="tip-content" id="activeTip">
+                <h3 id="tipTitle">Disable Auto-Connect for Public Wi-Fi</h3>
+                <p id="tipDesc">Unsecured open public hotspots are prime environments for man-in-the-middle exploits and session hijacking. Configure your device to ask before connecting.</p>
+              </div>
+              <div class="tips-navigation">
+                <button class="btn btn-icon" id="prevTip" aria-label="Previous defense tip"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="btn btn-icon" id="nextTip" aria-label="Next defense tip"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SCANNER TAB -->
+      <section class="content-tab" id="tab-scanners">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">Threat Scanner</h1>
+            <p class="page-subtitle">Inspect suspicious links and decode malicious QR codes in our secure cloud sandbox.</p>
+          </div>
+        </div>
+
+        <div class="scanner-layout">
+          <!-- Left Component: Scanner Inputs -->
+          <div class="scanner-forms">
+            <!-- URL Link Scanner -->
+            <div class="card scanner-card">
+              <div class="card-header">
+                <h2><i class="fa-solid fa-link text-blue"></i> Link / URL Reputation Scanner</h2>
+              </div>
+              <div class="card-body">
+                <p class="card-desc">Paste a suspicious URL below. We will check its registration, SSL certification, and structural patterns for phishing indicators.</p>
+                <div class="input-group">
+                  <input type="text" id="urlInput" placeholder="Enter link (e.g., http://secure-paypal-login.com/auth)..." class="form-control">
+                  <button class="btn btn-primary" id="btnScanUrl"><i class="fa-solid fa-search"></i> Scan Link</button>
+                </div>
+                <p class="scanner-inline-status" id="scannerInlineStatus">Paste a URL, press Enter, or click Scan Link.</p>
+                <div class="quick-examples">
+                  <span>Examples:</span>
+                  <button class="btn btn-chip" data-url="https://github.com/google/jsQR">Safe GitHub Repo</button>
+                  <button class="btn btn-chip text-warning" data-url="http://chase-bank-verify-account-update.support-web.net/login">Phishing Sandbox</button>
+                  <button class="btn btn-chip text-crimson" data-url="http://104.23.122.9/download/malware.exe">Direct IP Threat</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR Code Scanner -->
+            <div class="card scanner-card margin-top">
+              <div class="card-header">
+                <h2><i class="fa-solid fa-qrcode text-emerald"></i> QR Sandbox Analyzer</h2>
+              </div>
+              <div class="card-body">
+                <p class="card-desc">Scammers frequently embed malicious URLs inside physical flyers or email QR codes. Upload or drop a QR code image to analyze its destination securely.</p>
+                <div class="drag-drop-area" id="qrDropArea">
+                  <i class="fa-solid fa-cloud-arrow-up drag-icon"></i>
+                  <h3>Drag & Drop QR Image here</h3>
+                  <p>Or click to select file from device (JPG, PNG)</p>
+                  <input type="file" id="qrFileInput" accept="image/*" class="file-hidden">
+                </div>
+                <div class="scanner-canvas-wrapper" id="qrCanvasWrapper" style="display: none;">
+                  <canvas id="qrUploadCanvas"></canvas>
+                  <button class="btn btn-secondary btn-sm" id="btnResetQR"><i class="fa-solid fa-rotate-left"></i> Load Another QR</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Component: Detailed Output -->
+          <div class="scanner-results">
+            <div class="card results-card empty-results" id="scannerResultsPlaceholder">
+              <div class="empty-icon-wrap">
+                <i class="fa-solid fa-shield-halved animated-pulse"></i>
+              </div>
+              <h2>Ready for Analysis</h2>
+              <p>Analyze a URL or upload a QR code. Results will appear here in real time.</p>
+            </div>
+
+            <div class="card results-card" id="scannerResults" style="display: none;">
+              <div class="results-header">
+                <h2>Analysis Dossier</h2>
+                <span class="badge" id="reputationBadge">Verifying...</span>
+              </div>
+              
+              <!-- Scanning Animation Overlay -->
+              <div class="scanning-loader" id="scanningLoader" style="display: none;">
+                <div class="spinner"></div>
+                <p>Sandboxing destination, checking reputability indexes...</p>
+              </div>
+
+              <div id="resultsContent">
+                <div class="reputation-summary">
+                  <div class="summary-score-large" id="threatRiskScore">0%</div>
+                  <div class="summary-status-txt">
+                    <h3 id="threatLevelTxt">No Threat Detected</h3>
+                    <p id="threatUrlTxt">https://google.com</p>
+                  </div>
+                </div>
+
+                <div class="results-metrics">
+                  <div class="metric-row">
+                    <span class="metric-label"><i class="fa-solid fa-lock"></i> SSL Certificate</span>
+                    <span class="metric-value" id="valSSL"><i class="fa-solid fa-check-circle text-emerald"></i> Valid TLS/SSL</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-label"><i class="fa-solid fa-calendar-days"></i> Domain Age</span>
+                    <span class="metric-value" id="valDomainAge">Established (14 years)</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-label"><i class="fa-solid fa-skull-crossbones"></i> Phishing Index</span>
+                    <span class="metric-value" id="valPhishing">0/100 Risk</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-label"><i class="fa-solid fa-bug"></i> Malware/Binary Link</span>
+                    <span class="metric-value" id="valBinary">No suspicious extension</span>
+                  </div>
+                </div>
+
+                <div class="sandbox-verdict" id="sandboxVerdictBox">
+                  <h4><i class="fa-solid fa-circle-info"></i> Sandbox Verdict</h4>
+                  <p id="verdictDetailText">This domain has a stellar history and standard secure HTTPS certificate. Safe to navigate.</p>
+                </div>
+
+                <div class="ai-advisor-box" id="aiAdvisorBox">
+                  <h4><i class="fa-solid fa-brain"></i> AI Threat Advisor</h4>
+                  <p id="aiAdvisorText">Start a scan to get threat explanation, evidence, and step-by-step protection guidance.</p>
+                  <ul class="compact-list" id="fixStepsList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WI-FI AUDITOR TAB -->
+      <section class="content-tab" id="tab-network">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">Wi-Fi & Network Auditor</h1>
+            <p class="page-subtitle">Scan local network packets to identify ARP poisoning, DNS hijacking, and weak router encryption configurations.</p>
+          </div>
+        </div>
+
+        <div class="wifi-grid">
+          <!-- Left: Scanner Animation and Stats -->
+          <div class="card network-radar-card">
+            <div class="radar-viewport">
+              <canvas id="radarCanvas" width="400" height="400"></canvas>
+              <div class="radar-overlay-text" id="radarStatusText">Network Auditor Idle</div>
+            </div>
+            <div class="radar-actions">
+              <button class="btn btn-primary btn-glow" id="btnStartWifiScan"><i class="fa-solid fa-satellite-dish"></i> Run Local Network Diagnostics</button>
+            </div>
+          </div>
+
+          <!-- Right: Audit Findings -->
+          <div class="card audit-findings-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-rectangle-list text-blue"></i> Network Diagnostics & Vulnerabilities</h2>
+            </div>
+            <div class="card-body">
+              <div class="network-details-list" id="netMetricsList" style="display: none;">
+                <div class="net-item">
+                  <div class="net-meta">
+                    <span class="net-label">Connected SSID</span>
+                    <span class="net-value" id="wifiSSID">MobiArmour_Secure_HQ</span>
+                  </div>
+                  <div class="net-status"><i class="fa-solid fa-circle-check text-emerald"></i> Active</div>
+                </div>
+                <div class="net-item">
+                  <div class="net-meta">
+                    <span class="net-label">Encryption Protocol</span>
+                    <span class="net-value" id="wifiEncrypt">WPA3-Personal</span>
+                  </div>
+                  <div class="net-status"><i class="fa-solid fa-circle-check text-emerald"></i> Safe</div>
+                </div>
+                <div class="net-item">
+                  <div class="net-meta">
+                    <span class="net-label">DNS Spoof Check</span>
+                    <span class="net-value" id="wifiDNSSpoof">1.1.1.1 (Cloudflare Trusted)</span>
+                  </div>
+                  <div class="net-status"><i class="fa-solid fa-circle-check text-emerald"></i> Secured</div>
+                </div>
+                <div class="net-item">
+                  <div class="net-meta">
+                    <span class="net-label">ARP MitM Attacks</span>
+                    <span class="net-value" id="wifiARP">No anomalies detected</span>
+                  </div>
+                  <div class="net-status"><i class="fa-solid fa-circle-check text-emerald"></i> Clean</div>
+                </div>
+              </div>
+
+              <!-- Default Placeholder -->
+              <div class="network-placeholder" id="netPlaceholder">
+                <i class="fa-solid fa-wifi animated-wifi"></i>
+                <p>Run network audit to assess local router safety, signal attenuation, and potential interception vulnerabilities.</p>
+              </div>
+
+              <!-- Recommendation Engine -->
+              <div class="recommendations-box" id="netRecs" style="display: none;">
+                <h4><i class="fa-solid fa-shield-halved text-emerald"></i> Auditor Suggestions</h4>
+                <ul id="netRecsList">
+                  <li>Your local router employs WPA3, the standard for modern wireless encryption. No updates needed.</li>
+                  <li>Enable our local VPN shield when routing over third-party channels.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DATA BREACH MONITOR TAB -->
+      <section class="content-tab" id="tab-identity">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">Data Breach & Identity Monitor</h1>
+            <p class="page-subtitle">Verify simulated breach exposure and learn how OSINT signals can reveal your digital footprint.</p>
+          </div>
+        </div>
+
+        <div class="identity-layout">
+          <!-- Left Panel: Monitor Inputs -->
+          <div class="card monitor-search-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-user-shield text-warning"></i> Sample Breach Footprint Checker</h2>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">Enter an email address below. This demo checks a local sample dataset and explains the kind of remediation a real breach monitor would recommend.</p>
+              <div class="search-wrap">
+                <input type="email" id="breachEmailInput" placeholder="Enter your email (e.g., sample@gmail.com)..." class="form-control">
+                <button class="btn btn-warning" id="btnCheckBreaches"><i class="fa-solid fa-magnifying-glass"></i> Check Footprint</button>
+              </div>
+              <div class="quick-examples">
+                <span>Demo Profiles:</span>
+                <button class="btn btn-chip" data-email="clean-user@mobiarmour.com">Clean Email</button>
+                <button class="btn btn-chip text-warning" data-email="john.smith@gmail.com">Compromised Email</button>
+                <button class="btn btn-chip text-crimson" data-email="dev-admin@yahoo.com">Critical Admin Leak</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Breach Logs -->
+          <div class="card breach-logs-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-file-shield text-blue"></i> Compromised Account Logs</h2>
+              <span class="badge" id="breachCountBadge" style="display: none;">0 Exposures</span>
+            </div>
+            <div class="card-body">
+              <div class="breach-placeholder" id="breachPlaceholder">
+                <i class="fa-solid fa-mask"></i>
+                <p>Results will display simulated credential leaks, exposed field records, and critical password rotation strategies.</p>
+              </div>
+
+              <!-- Live Loader -->
+              <div class="breach-loader" id="breachLoader" style="display: none;">
+                <div class="spinner spinner-warning"></div>
+                <p>Scouring historical records, mapping credential patterns...</p>
+              </div>
+
+              <!-- List of Breaches -->
+              <div class="breach-results-list" id="breachResultsList" style="display: none;">
+                <!-- Breaches dynamic insertion -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card footprint-card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-fingerprint text-blue"></i> OSINT Digital Footprint Scan</h2>
+            <span class="badge badge-blue">Client-side demo</span>
+          </div>
+          <div class="card-body footprint-grid">
+            <div>
+              <p class="card-desc">Enter a public username, phone hint, or handle to simulate what an attacker might learn from exposed profiles, reused aliases, and overshared recovery clues.</p>
+              <div class="input-with-button">
+                <input type="text" id="osintInput" placeholder="e.g., akash.dev_2004" class="form-control">
+                <button class="btn btn-primary" id="btnRunOsint"><i class="fa-solid fa-radar"></i> Run OSINT Scan</button>
+              </div>
+            </div>
+            <div class="footprint-results" id="osintResults">
+              <div class="footprint-item">
+                <span class="risk-level-low">Ready</span>
+                <p>Run a scan to map alias reuse, exposed metadata, recovery clues, and social-engineering risk.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. APP RISK CENTER TAB -->
+      <section class="content-tab" id="tab-app-risk">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">App Safety & Risk Center</h1>
+            <p class="page-subtitle">Inspect mobile applications for privacy invasive permission requests and background data collection routines.</p>
+          </div>
+        </div>
+
+        <!-- Apps Dashboard Grid -->
+        <div class="app-risk-layout">
+          <!-- Apps List Card -->
+          <div class="card apps-catalog-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-cubes text-blue"></i> Installed Endpoint Applications</h2>
+              <span class="badge badge-blue">8 Sandbox Targets</span>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">Click **Sandbox Audit** on any application below to extract its manifest file, review requests for high-risk system permissions (like SMS/Location), and review safety coefficients.</p>
+              
+              <div class="apps-grid" id="appsContainer">
+                <!-- Apps will be dynamically rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Sandbox Audit Output -->
+          <div class="card sandbox-audit-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-microchip text-emerald"></i> Sandbox Audit Output</h2>
+              <span class="badge" id="appAuditScore" style="display: none;">A+ Secure</span>
+            </div>
+            <div class="card-body">
+              <!-- Placeholder -->
+              <div class="audit-placeholder" id="auditPlaceholder">
+                <i class="fa-solid fa-code-branch animated-pulse"></i>
+                <p>Select an application to inspect high-risk manifest endpoints, API configurations, and background processes.</p>
+              </div>
+
+              <!-- Live Analyzer Panel -->
+              <div class="audit-panel" id="auditPanel" style="display: none;">
+                <div class="audit-app-header">
+                  <div class="audit-app-icon" id="auditAppIcon"><i class="fa-solid fa-calculator"></i></div>
+                  <div>
+                    <h3 id="auditAppName">Super Smart Calculator</h3>
+                    <p id="auditAppPkg">com.smartcalc.utility</p>
+                  </div>
+                </div>
+
+                <div class="permission-breakdown">
+                  <h4>Manifest Permissions Breakdown</h4>
+                  <div class="permissions-list" id="auditPermsList">
+                    <!-- Dynamic permissions rendered here -->
+                  </div>
+                </div>
+
+                <div class="audit-summary-box" id="auditVerdictBox">
+                  <h4><i class="fa-solid fa-circle-exclamation text-warning"></i> Sandbox Verdict</h4>
+                  <p id="auditVerdictText">This application requires access to systems unrelated to its core calculator functions. Suspicious payload detected.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. OTP SHIELD TAB -->
+      <section class="content-tab" id="tab-otp-shield">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">OTP Shield & MFA Hub</h1>
+            <p class="page-subtitle">Understand app-based OTP safety, SIM-swap risks, and why codes should never be shared with callers or support chats.</p>
+          </div>
+        </div>
+
+        <div class="otp-shield-layout">
+          <!-- Left Panel: Live local 2FA Authenticator -->
+          <div class="card otp-authenticator-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-key text-emerald"></i> Local MFA Token Authenticator</h2>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">Demonstrate how app-based OTPs rotate locally every 30 seconds. This lab uses a browser-safe mock generator for education, not production login security.</p>
+              
+              <!-- Form to Add Account -->
+              <form id="addOtpForm" class="otp-config-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="otpAccountName">Account/Service</label>
+                    <input type="text" id="otpAccountName" placeholder="e.g., Google: john@gmail.com" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="otpSecret">Secret Key (Hex/Base32)</label>
+                    <input type="text" id="otpSecret" placeholder="e.g., KVKVEUZ2" class="form-control" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Account Token</button>
+              </form>
+
+              <!-- Accounts List -->
+              <div class="otp-accounts-container" id="otpAccountsList">
+                <!-- Dynamically generated keys -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Educational Simulator -->
+          <div class="card otp-simulator-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-shield text-blue"></i> SIM-Swap Defense & OTP Labs</h2>
+            </div>
+            <div class="card-body">
+              <div class="sim-steps-wrapper">
+                <div class="sim-header">
+                  <h3>Interactive Threat Scenario</h3>
+                  <div class="sim-steps-indicators" id="simStepIndicators">
+                    <span class="step-indicator active">1</span>
+                    <span class="step-indicator">2</span>
+                    <span class="step-indicator">3</span>
+                  </div>
+                </div>
+
+                <div class="sim-content" id="simContentBox">
+                  <!-- Dynamic content insertion -->
+                  <h4 id="simStepTitle">Scenario 1: The SIM Swap Exploit</h4>
+                  <p id="simStepDesc">An attacker contacts your telecom provider pretending to be you. Using leaked details (SSN, birthdate), they convince the agent to port your phone number to their SIM card.</p>
+                  <div class="sim-visualization" id="simVisual">
+                    <!-- Dynamic visual representation here -->
+                    <div class="sim-visual-inner">
+                      <div class="visual-node node-user active-node"><i class="fa-solid fa-mobile-screen"></i><p>Your Device</p></div>
+                      <div class="visual-path path-active"></div>
+                      <div class="visual-node node-tower"><i class="fa-solid fa-tower-cell"></i><p>Cell Tower</p></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sim-actions">
+                  <button class="btn btn-secondary" id="btnPrevSimStep" disabled>Back</button>
+                  <button class="btn btn-primary" id="btnNextSimStep">Next Stage</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SCAM REPORTER TAB -->
+      <section class="content-tab" id="tab-scam-reporter">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">Scam Reporting Terminal</h1>
+            <p class="page-subtitle">Assemble and print formatted dossiers on digital scams, phishing messages, or ransom attacks.</p>
+          </div>
+        </div>
+
+        <div class="scam-layout">
+          <!-- Left Panel: Report Submission Form -->
+          <div class="card scam-form-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-pen-to-square text-blue"></i> Scams Details Wizard</h2>
+            </div>
+            <div class="card-body">
+              <form id="scamReportForm" class="scam-wizard-form">
+                <div class="form-group">
+                  <label for="scamType">Type of Attack Vector</label>
+                  <select id="scamType" class="form-control" required>
+                    <option value="" disabled selected>Select vector category...</option>
+                    <option value="Phishing Link">Phishing Website / Link</option>
+                    <option value="SMS Smishing">SMS / WhatsApp Fraud (Smishing)</option>
+                    <option value="Fake Caller">Robocall / Spoofed Voice (Vishing)</option>
+                    <option value="Identity Impersonation">Social Media Impersonation</option>
+                    <option value="Ransomware/Extortion">Ransomware or Blackmail</option>
+                    <option value="AI Voice Clone">AI Voice Clone / Deepfake Call</option>
+                    <option value="UPI Collect Fraud">UPI Collect Request Fraud</option>
+                    <option value="Fake KYC Update">Fake KYC / Account Freeze Alert</option>
+                    <option value="Investment Scam">Crypto / Stock Investment Scam</option>
+                    <option value="QR Payment Trap">QR Payment Reversal Trap</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="scamSender">Threat Sender Detail (Email/Phone)</label>
+                    <input type="text" id="scamSender" placeholder="e.g., accounts-verify@paypa1-support.com" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="scamDate">Date of Encounter</label>
+                    <input type="date" id="scamDate" class="form-control" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="scamUrl">Involved URL / Web Address (Optional)</label>
+                  <input type="url" id="scamUrl" placeholder="e.g., http://chase-bank-alert.xyz" class="form-control">
+                </div>
+
+                <div class="form-group">
+                  <label for="scamDetails">Full Narrative of Incident</label>
+                  <textarea id="scamDetails" rows="4" placeholder="Describe the sequence of actions, requesting party demands, links clicked, or sensitive values exposed..." class="form-control" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow" id="btnSubmitScam"><i class="fa-solid fa-file-contract"></i> Generate Incident Dossier</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Panel: Dossier Output -->
+          <div class="card scam-output-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-file-pdf text-crimson"></i> Generated Incident Dossier</h2>
+            </div>
+            <div class="card-body">
+              <div class="dossier-placeholder" id="dossierPlaceholder">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <p>Dossiers comply with cybersecurity notification specifications. Submit details to visualize and export the security report.</p>
+              </div>
+
+              <!-- Format Dossier Layout -->
+              <div class="dossier-output" id="dossierPanel" style="display: none;">
+                <div class="dossier-sheet" id="dossierSheet">
+                  <div class="dossier-brand">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>MobiArmour threat report</span>
+                  </div>
+                  
+                  <div class="dossier-meta-block">
+                    <div><strong>Report ID:</strong> <span id="dosId">MA-8842-832</span></div>
+                    <div><strong>Generated On:</strong> <span id="dosTimestamp">2026-05-28</span></div>
+                  </div>
+
+                  <hr class="dossier-divider">
+
+                  <div class="dossier-row">
+                    <span class="dossier-lbl">Incident Type:</span>
+                    <span class="dossier-val text-crimson font-weight-bold" id="dosType">Phishing Website</span>
+                  </div>
+                  <div class="dossier-row">
+                    <span class="dossier-lbl">Threat Sender:</span>
+                    <span class="dossier-val" id="dosSender">unknown@gmail.com</span>
+                  </div>
+                  <div class="dossier-row">
+                    <span class="dossier-lbl">Date Observed:</span>
+                    <span class="dossier-val" id="dosDate">2026-05-28</span>
+                  </div>
+                  <div class="dossier-row" id="dosUrlRow">
+                    <span class="dossier-lbl">Associated Link:</span>
+                    <span class="dossier-val text-blue" id="dosUrl">-</span>
+                  </div>
+
+                  <div class="dossier-narrative-box">
+                    <strong>Detailed Scenario Narrative:</strong>
+                    <p id="dosDetails">User reported receiving suspicious prompts regarding account expiration.</p>
+                  </div>
+
+                  <div class="dossier-footer">
+                    <p>Verified Secure Sandbox Hash: <code id="dosHash">SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></p>
+                  </div>
+                </div>
+
+                <div class="dossier-actions">
+                  <button class="btn btn-secondary" id="btnPrintDossier"><i class="fa-solid fa-print"></i> Print / Export PDF</button>
+                  <button class="btn btn-outline" id="btnResetDossier"><i class="fa-solid fa-arrow-rotate-left"></i> Create New Report</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card scam-shield-card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-shield-virus text-emerald"></i> Scam Shield Analyzer</h2>
+            <span class="badge badge-warning">New scam patterns</span>
+          </div>
+          <div class="card-body scam-shield-grid">
+            <div>
+              <p class="card-desc">Paste a suspicious SMS, WhatsApp message, call summary, or payment request. The analyzer checks for urgency, impersonation, payment pressure, fake KYC, OTP requests, and risky links.</p>
+              <textarea id="scamAnalyzerInput" rows="5" class="form-control" placeholder="Example: Your bank KYC is suspended. Share OTP or pay Rs. 10 to reactivate now: http://kyc-update-bank-alert.xyz"></textarea>
+              <div class="scam-analyzer-actions">
+                <button class="btn btn-primary" id="btnAnalyzeScam"><i class="fa-solid fa-magnifying-glass-chart"></i> Analyze Message</button>
+                <button class="btn btn-chip" data-scam-sample="Mum, I lost my phone. Send money urgently to this UPI ID and do not call me.">AI family emergency</button>
+                <button class="btn btn-chip" data-scam-sample="Your electricity KYC will be blocked tonight. Install support app and share OTP to continue service.">Fake KYC alert</button>
+              </div>
+            </div>
+            <div class="scam-analyzer-result" id="scamAnalyzerResult">
+              <div class="summary-score-large mini-score">0%</div>
+              <div>
+                <h3>Awaiting message</h3>
+                <p>Protection guidance will appear here after analysis.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CYBER ACADEMY TAB -->
+      <section class="content-tab" id="tab-academy">
+        <div class="tab-header">
+          <div>
+            <h1 class="page-title">Cyber Academy & Labs</h1>
+            <p class="page-subtitle">Test your digital defenses with interactive simulations and security labs.</p>
+          </div>
+        </div>
+
+        <div class="academy-layout">
+          <!-- Left: Password Strength Lab -->
+          <div class="card password-lab-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-lock-open text-warning"></i> Password Entropy & Crack Simulator</h2>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">Enter a password to test its strength. We calculate its entropy and estimate how long it would take to crack via brute force on standard hardware.</p>
+              
+              <div class="password-input-wrap">
+                <input type="password" id="labPassword" placeholder="Enter password to analyze..." class="form-control">
+                <button class="btn btn-icon" id="btnToggleLabPassword" aria-label="Toggle Password Visibility"><i class="fa-solid fa-eye"></i></button>
+              </div>
+
+              <!-- Diagnostics dashboard -->
+              <div class="pwd-diagnostics">
+                <div class="pwd-strength-bar">
+                  <div class="pwd-strength-fill" id="pwdStrengthBar"></div>
+                </div>
+
+                <div class="pwd-stats-grid">
+                  <div class="pwd-stat">
+                    <span class="pwd-stat-lbl">Entropy Rating</span>
+                    <span class="pwd-stat-val text-crimson" id="pwdEntropy">0 bits</span>
+                  </div>
+                  <div class="pwd-stat">
+                    <span class="pwd-stat-lbl">Time to Crack</span>
+                    <span class="pwd-stat-val text-crimson" id="pwdTimeCrack">Instantaneous</span>
+                  </div>
+                </div>
+
+                <div class="pwd-feedback" id="pwdFeedback">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span id="pwdFeedbackText">Please enter a password to evaluate strength parameters.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Quiz Portal -->
+          <div class="card quiz-portal-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-graduation-cap text-emerald"></i> Phishing Audit Challenge</h2>
+              <span class="badge" id="quizScoreBadge">Level 1</span>
+            </div>
+            <div class="card-body">
+              <div class="quiz-container" id="quizContainer">
+                <div class="quiz-progress-bar">
+                  <div class="quiz-progress-fill" id="quizProgress" style="width: 25%;"></div>
+                </div>
+
+                <!-- Scenario card -->
+                <div class="quiz-scenario-box" id="quizScenario">
+                  <span class="quiz-num" id="quizIndex">Scenario 1 of 3</span>
+                  <h3 id="quizTitle">Fake Security Alerts</h3>
+                  <p id="quizDesc">You receive a security alert saying someone from Russia logged into your account. There is an immediate button to click "Verify Account". What should you check first?</p>
+                </div>
+
+                <!-- Option buttons -->
+                <div class="quiz-options-list" id="quizOptions">
+                  <!-- Generated dynamic options -->
+                </div>
+
+                <!-- Scenario Explainer -->
+                <div class="quiz-explainer" id="quizExplainer" style="display: none;">
+                  <h4 id="explainerTitle">Correct!</h4>
+                  <p id="explainerDesc">Excellent choice. Legitimate domains will always link directly to standard authenticated subdirectories rather than temporary domain hosts.</p>
+                  <button class="btn btn-primary btn-sm margin-top" id="btnNextQuiz">Next Scenario</button>
+                </div>
+              </div>
+
+              <!-- Score Completion screen -->
+              <div class="quiz-complete-screen" id="quizCompleteScreen" style="display: none;">
+                <i class="fa-solid fa-trophy trophy-animated"></i>
+                <h2>Challenge Completed!</h2>
+                <p id="quizScoreSummary">You passed with 4/4 correct decisions. Your cyber threat intuition is outstanding.</p>
+                <button class="btn btn-primary" id="btnRestartQuiz"><i class="fa-solid fa-rotate-left"></i> Take Challenge Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Global Application Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
