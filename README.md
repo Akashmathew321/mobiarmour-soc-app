@@ -1,4 +1,4 @@
-# 🛡️ MobiArmour SOC - Premium Security Desktop & Web Hub
+# 🛡️ SentinelForge AI - Premium Security Desktop & Web Hub
 
 [![CI Build](https://github.com/Akashmathew321/mobiarmour-soc-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Akashmathew321/mobiarmour-soc-app/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
